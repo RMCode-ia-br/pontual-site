@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { whatsappLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import heroBlur from "@/lib/hero-blur.json"
 
 export function Hero() {
   return (
@@ -42,12 +43,14 @@ export function Hero() {
 
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000 lg:col-span-6">
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted shadow-2xl shadow-primary/10">
+            <div className="relative aspect-[1223/621] overflow-hidden rounded-xl border border-border bg-muted shadow-2xl shadow-primary/10">
               <Image
-                src="/images/hero.png"
-                alt="Residência moderna com painéis de vidro temperado e esquadrias de alumínio"
+                src="/images/hero-principal-wide.webp"
+                alt="Parede de vidro com cascata de água, com vista para a paisagem"
                 fill
                 priority
+                placeholder="blur"
+                blurDataURL={heroBlur.blurDataURL}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
@@ -55,7 +58,6 @@ export function Hero() {
             <div className="absolute -bottom-6 left-4 flex items-center gap-4 rounded-lg border border-border bg-background/95 px-5 py-4 shadow-lg backdrop-blur sm:left-6">
               <div>
                 <p className="font-mono text-2xl font-semibold text-foreground">10mm</p>
-                <p className="text-xs text-muted-foreground">Vidro temperado</p>
               </div>
               <div className="h-10 w-px bg-border" aria-hidden="true" />
               <div>
