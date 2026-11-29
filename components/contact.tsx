@@ -3,12 +3,8 @@ import { Reveal } from "@/components/reveal"
 import { buttonVariants } from "@/components/ui/button"
 import { ADDRESS, MAP_EMBED_URL, MAP_LINK, PHONE_DISPLAY, PHONE_LINK, whatsappLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
-
-const HOURS = [
-  { day: "Segunda a Sexta", time: "08:00 – 18:00" },
-  { day: "Sábado", time: "08:00 – 12:00" },
-  { day: "Domingo", time: "Fechado" },
-]
+import { HORARIOS, textoDoGrupo } from "@/lib/horarios"
+import { StatusAtendimentoSelo } from "@/components/status-atendimento"
 
 export function Contact() {
   return (
@@ -69,16 +65,13 @@ export function Contact() {
                   </span>
                   <h3 className="font-semibold text-card-foreground">Horário de atendimento</h3>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-                  <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                  Aberto até às 18:00
-                </span>
+                <StatusAtendimentoSelo />
               </div>
               <dl className="mt-6 divide-y divide-border">
-                {HOURS.map((h) => (
-                  <div key={h.day} className="flex justify-between py-3 text-sm">
-                    <dt className="text-muted-foreground">{h.day}</dt>
-                    <dd className="font-mono text-foreground">{h.time}</dd>
+                {HORARIOS.map((h) => (
+                  <div key={h.label} className="flex justify-between py-3 text-sm">
+                    <dt className="text-muted-foreground">{h.label}</dt>
+                    <dd className="font-mono text-foreground">{textoDoGrupo(h)}</dd>
                   </div>
                 ))}
               </dl>
