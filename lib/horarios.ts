@@ -56,8 +56,8 @@ export function statusAtendimento(agora: Date, horarios: GrupoHorario[] = HORARI
   const { dia, minutos } = relogioDeMacae(agora)
   const grupo = horarios.find((g) => g.dias.includes(dia))
   const faixas = grupo ? grupo.faixas : []
-  if (faixas.length === 0) return { estado: "fechado-hoje", texto: "fechado hoje" }
+  if (faixas.length === 0) return { estado: "fechado-hoje", texto: "Fechado hoje" }
   const atual = faixas.find((f) => minutos >= paraMinutos(f.abre) && minutos < paraMinutos(f.fecha))
-  if (atual) return { estado: "aberto", texto: `aberto até as ${atual.fecha}` }
-  return { estado: "fechado-agora", texto: "fechado no momento" }
+  if (atual) return { estado: "aberto", texto: `Aberto até as ${atual.fecha}` }
+  return { estado: "fechado-agora", texto: "Fechado no momento" }
 }

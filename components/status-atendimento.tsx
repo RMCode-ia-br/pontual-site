@@ -10,9 +10,12 @@ const ESTILOS = {
   "fechado-hoje": { caixa: "bg-red-50 text-red-800", ponto: "bg-red-600" },
 } as const
 
+const BASE = "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+
 // Os horários do servidor/build não servem (a página é pré-renderizada): o status é calculado no
-// navegador, depois de montar. Antes disso (e sem JavaScript) o selo fica invisível, mas ocupa
-// o mesmo espaço, para não haver salto de layout nem texto errado piscando.
+// navegador, depois de montar. Antes disso (e sem JavaScript) nada aparece, mas o espaço à direita
+// já está reservado (largura do maior texto), então não há salto de layout nem texto errado piscando.
+// O selo em si se ajusta à largura do próprio texto e fica alinhado à direita nesse espaço.
 export function StatusAtendimentoSelo() {
   const [status, setStatus] = useState<StatusAtendimento | null>(null)
 
@@ -33,25 +36,25 @@ export function StatusAtendimentoSelo() {
   const estilo = status ? ESTILOS[status.estado] : null
 
   return (
-    <span
-      role="status"
-      data-estado={status?.estado ?? "carregando"}
-      className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium",
-        estilo ? estilo.caixa : "invisible",
-      )}
-    >
-      <span className={cn("size-1.5 rounded-full", estilo ? estilo.ponto : "bg-transparent")} aria-hidden="true" />
-      {/* Reserva a largura do maior texto possível; o texto real fica por cima. */}
-      <span className="inline-grid">
-        <span className="invisible col-start-1 row-start-1 whitespace-nowrap" aria-hidden="true">
-          aberto até as 00:00
+    <span className="inline-grid shrink-0 justify-items-end">
+      {/* Reserva o espaço do maior selo possível (invisível, fora da leitura de tela). */}
+      <span className={cn(BASE, "invisible col-start-1 row-start-1")} aria-hidden="true">
+        <span className="size-1.5" />
+        <span className="inline-grid whitespace-nowrap">
+          <span className="col-start-1 row-start-1">Aberto até as 00:00</span>
+          <span className="col-start-1 row-start-1">Fechado no momento</span>
         </span>
-        <span className="invisible col-start-1 row-start-1 whitespace-nowrap" aria-hidden="true">
-          fechado no momento
-        </span>
-        <span className="col-start-1 row-start-1 whitespace-nowrap">{status?.texto ?? ""}</span>
       </span>
+      {status && estilo && (
+        <span
+          role="status"
+          data-estado={status.estado}
+          className={cn(BASE, estilo.caixa, "col-start-1 row-start-1 justify-self-end whitespace-nowrap")}
+        >
+          <span className={cn("size-1.5 rounded-full", estilo.ponto)} aria-hidden="true" />
+          {status.texto}
+        </span>
+      )}
     </span>
   )
 }
