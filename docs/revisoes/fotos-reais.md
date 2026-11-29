@@ -55,7 +55,7 @@ Folhas de comparação: `docs/revisoes/fotos-reais/comparacao-box-de-banheiro.pn
 
 ## Placeholders e arquivos que sobraram
 
-- `public/images/gallery-*.png` (6 arquivos, cerca de 10,5 MB) ficaram **sem uso**. Não apaguei: são imagens geradas e não placeholders. Decisão do Miguel.
+- `public/images/gallery-*.png` (6 arquivos, cerca de 10,5 MB): apagados a pedido do Miguel, por estarem sem uso.
 - `hero.png`, logos e `og:image` (logo redondo): não alterados.
 - `components/hero.tsx` tem o botão "Ver Projetos", não alterado.
 
