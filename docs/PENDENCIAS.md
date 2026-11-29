@@ -13,6 +13,8 @@
 
 ## Avaliações do Google na seção "Sobre Nós" (branch `avaliacoes-google`)
 
-- [ ] **Texto das avaliações reais**, copiado do Perfil da Empresa no Google (ou prints): nome exibido, nota, data como aparece e texto. A coleta automática foi bloqueada pelo Google (verificação "tráfego incomum"), e não foi contornada. Enquanto `lib/avaliacoes.ts` estiver vazio, o bloco não aparece no site.
-- [ ] **Nota média e quantidade de avaliações** reais. O card "Avaliações Google" de hoje mostra "4,5 / 5", valor fixo no código, **não verificado** contra o Google.
-- [ ] **Link direto de "escrever avaliação"** (não é o link de compartilhamento do perfil). Falta; sem ele, o botão "Avaliar a Pontual" não aparece.
+- [x] Texto de 3 avaliações reais, nota média (4,5) e link de "escrever avaliação": **resolvido em 2026-11-29**, enviados pelo Miguel (RM Code) em prints e texto. A coleta automática foi bloqueada pelo Google e não foi contornada.
+- [ ] **Quantidade total de avaliações do perfil**: falta. Sem ela, a frase "Baseado em N avaliações no Google" não aparece. O briefing falava em 8 avaliações, mas isso não foi confirmado e não foi usado.
+- [ ] **Demais avaliações públicas**: foram incluídas só as 3 dos prints. Se quiser mostrar todas, enviar as demais (nome, nota, data e texto).
+- [ ] **Conferir o link de "escrever avaliação"** no preview (o Google bloqueia teste automático): ele foi usado exatamente como enviado.
+- [ ] Nome da 2ª avaliação aparece como no Google, com a empresa ("Ralphi Dutra | SDrill do Brasil"). Decidir se mantém ou usa só o nome.

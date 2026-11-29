@@ -8,7 +8,7 @@ const FOCO =
 // Só aparece com dados reais completos. Sem marcação Review/AggregateRating (de propósito).
 export function AvaliacoesGoogle({ dados = AVALIACOES_GOOGLE }: { dados?: DadosAvaliacoes }) {
   const { notaMedia, quantidade, avaliacoes, linkPerfil, linkAvaliar } = dados
-  if (avaliacoes.length === 0 || notaMedia === null || quantidade === null) return null
+  if (avaliacoes.length === 0 || notaMedia === null) return null
 
   const notaTexto = notaMedia.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
@@ -29,7 +29,9 @@ export function AvaliacoesGoogle({ dados = AVALIACOES_GOOGLE }: { dados?: DadosA
             </p>
             <Estrelas nota={notaMedia} tamanho="size-6" />
           </div>
-          <p className="mt-2 text-sm text-background/70">Baseado em {quantidade} avaliações no Google</p>
+          {quantidade !== null && (
+            <p className="mt-2 text-sm text-background/70">Baseado em {quantidade} avaliações no Google</p>
+          )}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <a

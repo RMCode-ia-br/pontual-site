@@ -1,17 +1,28 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { Estrelas } from "@/components/estrelas"
 import type { Avaliacao } from "@/lib/avaliacoes"
 import { cn } from "@/lib/utils"
 
-// Acima disso o texto fica limitado a 6 linhas, com botão para ler tudo (o texto nunca é alterado).
-const LIMITE_CARACTERES = 160
-
 export function CartaoAvaliacao({ avaliacao }: { avaliacao: Avaliacao }) {
   const [aberto, setAberto] = useState(false)
   const idTexto = useId()
-  const longo = (avaliacao.texto?.length ?? 0) > LIMITE_CARACTERES
+  const refTexto = useRef<HTMLQuoteElement>(null)
+  const [cortado, setCortado] = useState(false)
+
+  // O texto é limitado a 6 linhas; o botão só aparece se ele realmente estiver cortado (o texto nunca é alterado).
+  useEffect(() => {
+    const el = refTexto.current
+    if (!el) return
+    const medir = () => {
+      if (!aberto) setCortado(el.scrollHeight > el.clientHeight + 1)
+    }
+    medir()
+    const obs = new ResizeObserver(medir)
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [aberto, avaliacao.texto])
 
   return (
     <figure className="flex h-full flex-col gap-4 rounded-xl border border-background/10 bg-background/5 p-6">
@@ -20,14 +31,15 @@ export function CartaoAvaliacao({ avaliacao }: { avaliacao: Avaliacao }) {
         <div className="flex flex-1 flex-col gap-2">
           <blockquote
             id={idTexto}
+            ref={refTexto}
             className={cn(
               "whitespace-pre-line text-sm leading-relaxed text-background/85",
-              longo && !aberto && "line-clamp-6",
+              !aberto && "line-clamp-6",
             )}
           >
             {avaliacao.texto}
           </blockquote>
-          {longo && (
+          {(cortado || aberto) && (
             <button
               type="button"
               onClick={() => setAberto((v) => !v)}
