@@ -1,0 +1,63 @@
+// Horários de atendimento: fonte única da lista exibida e do status "aberto/fechado".
+// Sem imports e só sintaxe apagável pelo TypeScript, para rodar direto em `node --test`.
+
+export type Faixa = { abre: string; fecha: string } // "HH:MM"; o fechamento é exclusivo
+
+export type GrupoHorario = {
+  label: string
+  dias: number[] // 0 = domingo ... 6 = sábado
+  faixas: Faixa[] // vazio = fechado
+}
+
+export const FUSO = "America/Sao_Paulo"
+
+export const HORARIOS: GrupoHorario[] = [
+  { label: "Segunda a Sexta", dias: [1, 2, 3, 4, 5], faixas: [{ abre: "08:00", fecha: "18:00" }] },
+  { label: "Sábado", dias: [6], faixas: [{ abre: "08:00", fecha: "12:00" }] },
+  { label: "Domingo", dias: [0], faixas: [] },
+]
+
+export function textoDoGrupo(grupo: GrupoHorario): string {
+  if (grupo.faixas.length === 0) return "Fechado"
+  return grupo.faixas.map((f) => `${f.abre} – ${f.fecha}`).join(" e ")
+}
+
+export type EstadoAtendimento = "aberto" | "fechado-agora" | "fechado-hoje"
+
+export type StatusAtendimento = {
+  estado: EstadoAtendimento
+  texto: string
+}
+
+const DIAS_EN: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }
+
+function paraMinutos(hhmm: string): number {
+  const [h, m] = hhmm.split(":").map(Number)
+  return h * 60 + m
+}
+
+// Dia da semana, hora e minuto no fuso de Macaé, independentemente do fuso do aparelho.
+export function relogioDeMacae(agora: Date): { dia: number; minutos: number } {
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: FUSO,
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(agora)
+  const pega = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? ""
+  return {
+    dia: DIAS_EN[pega("weekday")],
+    minutos: Number(pega("hour")) * 60 + Number(pega("minute")),
+  }
+}
+
+export function statusAtendimento(agora: Date, horarios: GrupoHorario[] = HORARIOS): StatusAtendimento {
+  const { dia, minutos } = relogioDeMacae(agora)
+  const grupo = horarios.find((g) => g.dias.includes(dia))
+  const faixas = grupo ? grupo.faixas : []
+  if (faixas.length === 0) return { estado: "fechado-hoje", texto: "Fechado hoje" }
+  const atual = faixas.find((f) => minutos >= paraMinutos(f.abre) && minutos < paraMinutos(f.fecha))
+  if (atual) return { estado: "aberto", texto: `Aberto até as ${atual.fecha}` }
+  return { estado: "fechado-agora", texto: "Fechado no momento" }
+}
