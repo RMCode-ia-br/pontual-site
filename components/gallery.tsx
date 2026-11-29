@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import Image from "next/image"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
@@ -13,7 +13,7 @@ const PROJECTS: {
   title: string
   category: Category
   alt: string
-  detalhe?: string
+  detalhe?: ReactNode
   position: string
 }[] = [
   {
@@ -27,7 +27,11 @@ const PROJECTS: {
     slug: "fechamento-de-porta",
     title: "Fechamento de Porta",
     category: "residencial",
-    detalhe: "Esquadria de alumínio Linha Suprema",
+    detalhe: (
+      <>
+        Esquadria de alumínio <span className="whitespace-nowrap">Linha Suprema</span>
+      </>
+    ),
     alt: "Fechamento de vão com portas de correr em vidro e esquadria de alumínio da Linha Suprema, em área de lazer com piscina",
     position: "40% 50%",
   },
@@ -119,12 +123,12 @@ export function Gallery() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                  <span className="flex flex-col">
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                  <span className="flex min-w-0 flex-col">
                     <span className="text-base font-semibold text-white">{project.title}</span>
                     {project.detalhe && <span className="mt-0.5 text-xs text-white/80">{project.detalhe}</span>}
                   </span>
-                  <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur">
+                  <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur">
                     {project.category}
                   </span>
                 </figcaption>
