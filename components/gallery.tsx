@@ -4,45 +4,58 @@ import { useState } from "react"
 import Image from "next/image"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
+import fotos from "@/lib/fotos-blur.json"
 
 type Category = "residencial" | "comercial"
 
-const PROJECTS: { src: string; title: string; category: Category; alt: string }[] = [
+const PROJECTS: {
+  slug: string
+  title: string
+  category: Category
+  alt: string
+  position: string
+}[] = [
   {
-    src: "/images/gallery-sacada.png",
-    title: "Fechamento de Sacada",
+    slug: "box-de-banheiro",
+    title: "Box de Banheiro",
     category: "residencial",
-    alt: "Sacada de apartamento fechada com vidro temperado e vista para o mar",
+    alt: "Box de banheiro em vidro temperado com perfil preto, em banheiro com mármore escuro",
+    position: "30% 50%",
   },
   {
-    src: "/images/gallery-fachada.png",
+    slug: "fechamento-de-porta",
+    title: "Fechamento de Porta",
+    category: "residencial",
+    alt: "Fechamento de vão com portas de correr em vidro e esquadria preta, em área de lazer com piscina",
+    position: "40% 50%",
+  },
+  {
+    slug: "fechamento-interno",
+    title: "Fechamento Interno",
+    category: "residencial",
+    alt: "Fechamento interno em vidro com esquadria preta e puxador, em ambiente com escada",
+    position: "50% 50%",
+  },
+  {
+    slug: "guarda-corpo",
+    title: "Guarda-corpo",
+    category: "residencial",
+    alt: "Guarda-corpo de vidro em escada com degraus de madeira",
+    position: "35% 50%",
+  },
+  {
+    slug: "fachada-vidro",
     title: "Fachada de Vidro",
     category: "comercial",
-    alt: "Fachada comercial em vidro temperado com esquadrias de alumínio",
+    alt: "Fachada e vitrine de vidro de loja comercial, com porta de vidro",
+    position: "50% 50%",
   },
   {
-    src: "/images/gallery-box.png",
-    title: "Box para Banheiro",
+    slug: "porta-de-correr",
+    title: "Porta de Correr",
     category: "residencial",
-    alt: "Banheiro moderno com box de vidro temperado",
-  },
-  {
-    src: "/images/gallery-escritorio.png",
-    title: "Divisórias Corporativas",
-    category: "comercial",
-    alt: "Escritório com divisórias e portas de vidro temperado",
-  },
-  {
-    src: "/images/gallery-sala.png",
-    title: "Portas de Correr",
-    category: "residencial",
-    alt: "Sala de estar com portas de correr de alumínio e vidro abertas para o jardim",
-  },
-  {
-    src: "/images/gallery-espelho.png",
-    title: "Espelho sob Medida",
-    category: "residencial",
-    alt: "Hall de entrada com grande espelho sob medida",
+    alt: "Porta de correr em esquadria de alumínio e vidro, em casa moderna com deck e piscina",
+    position: "25% 50%",
   },
 ]
 
@@ -63,7 +76,7 @@ export function Gallery() {
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">02 — Portfólio</p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-              Projetos entregues
+              Nossos serviços em imagens
             </h2>
           </div>
           <div role="group" aria-label="Filtrar projetos" className="inline-flex w-fit rounded-lg border border-border bg-secondary p-1">
@@ -88,13 +101,16 @@ export function Gallery() {
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => (
-            <li key={project.src} className="animate-in fade-in zoom-in-95 duration-500">
+            <li key={project.slug} className="animate-in fade-in zoom-in-95 duration-500">
               <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
-                  src={project.src || "/placeholder.svg"}
+                  src={`/images/servicos/${project.slug}.webp`}
                   alt={project.alt}
                   fill
+                  placeholder="blur"
+                  blurDataURL={fotos.blur[project.slug as keyof typeof fotos.blur]}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  style={{ objectPosition: project.position }}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div
