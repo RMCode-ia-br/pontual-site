@@ -36,7 +36,7 @@ export function StatusAtendimentoSelo() {
   const estilo = status ? ESTILOS[status.estado] : null
 
   return (
-    <span className="inline-grid shrink-0 justify-items-end">
+    <span className="ml-auto inline-grid shrink-0 justify-items-end">
       {/* Reserva o espaço do maior selo possível (invisível, fora da leitura de tela). */}
       <span className={cn(BASE, "invisible col-start-1 row-start-1")} aria-hidden="true">
         <span className="size-1.5" />
