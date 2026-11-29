@@ -3,6 +3,7 @@ import { ArrowRight, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { whatsappLink } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import heroBlur from "@/lib/hero-blur.json"
 
 export function Hero() {
   return (
@@ -42,12 +43,14 @@ export function Hero() {
 
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000 lg:col-span-6">
           <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted shadow-2xl shadow-primary/10">
+            <div className="relative aspect-[1223/621] overflow-hidden rounded-xl border border-border bg-muted shadow-2xl shadow-primary/10">
               <Image
-                src="/images/hero.png"
-                alt="Residência moderna com painéis de vidro temperado e esquadrias de alumínio"
+                src="/images/hero-principal-wide.webp"
+                alt="Parede de vidro com cascata de água, com vista para a paisagem"
                 fill
                 priority
+                placeholder="blur"
+                blurDataURL={heroBlur.blurDataURL}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
