@@ -55,7 +55,6 @@ export function Hero() {
             <div className="absolute -bottom-6 left-4 flex items-center gap-4 rounded-lg border border-border bg-background/95 px-5 py-4 shadow-lg backdrop-blur sm:left-6">
               <div>
                 <p className="font-mono text-2xl font-semibold text-foreground">10mm</p>
-                <p className="text-xs text-muted-foreground">Vidro temperado</p>
               </div>
               <div className="h-10 w-px bg-border" aria-hidden="true" />
               <div>

@@ -13,6 +13,7 @@ const PROJECTS: {
   title: string
   category: Category
   alt: string
+  detalhe?: string
   position: string
 }[] = [
   {
@@ -26,7 +27,8 @@ const PROJECTS: {
     slug: "fechamento-de-porta",
     title: "Fechamento de Porta",
     category: "residencial",
-    alt: "Fechamento de vão com portas de correr em vidro e esquadria preta, em área de lazer com piscina",
+    detalhe: "Esquadria de alumínio Linha Suprema",
+    alt: "Fechamento de vão com portas de correr em vidro e esquadria de alumínio da Linha Suprema, em área de lazer com piscina",
     position: "40% 50%",
   },
   {
@@ -118,7 +120,10 @@ export function Gallery() {
                   className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
-                  <span className="text-base font-semibold text-white">{project.title}</span>
+                  <span className="flex flex-col">
+                    <span className="text-base font-semibold text-white">{project.title}</span>
+                    {project.detalhe && <span className="mt-0.5 text-xs text-white/80">{project.detalhe}</span>}
+                  </span>
                   <span className="rounded-full bg-white/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur">
                     {project.category}
                   </span>
