@@ -1,5 +1,6 @@
 import { MapPinned, Ruler, ClipboardCheck, Star } from "lucide-react"
 import { Reveal } from "@/components/reveal"
+import { AvaliacoesGoogle } from "@/components/avaliacoes-google"
 
 const ITEMS = [
   { icon: MapPinned, title: "Atendimento em Toda Região dos Lagos", text: "Macaé, Rio das Ostras, Cabo Frio e arredores." },
@@ -54,6 +55,8 @@ export function TrustStats() {
             </div>
           </Reveal>
         </div>
+
+        <AvaliacoesGoogle />
       </div>
     </section>
   )
