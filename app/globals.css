@@ -138,3 +138,18 @@
     transition: none;
   }
 }
+
+/*
+ * Revelação das seções ao rolar: o estado "escondido" só existe quando há JavaScript (classe "js" no <html>,
+ * posta por um script antes da primeira pintura). Sem JavaScript, ou com movimento reduzido, tudo fica visível.
+ */
+.js .reveal-oculto {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-oculto {
+    opacity: 1;
+    transform: none;
+  }
+}
