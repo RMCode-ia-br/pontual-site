@@ -84,6 +84,16 @@
 }
 
 @layer base {
+  /* Foco do teclado: anel azul fino e arredondado em todo link/botão (só com teclado, nunca no clique). */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  /* Seção escura: o anel usa a cor de fundo clara, para ter contraste. */
+  #sobre :where(a, button):focus-visible {
+    outline-color: var(--background);
+  }
   * {
     @apply border-border outline-ring/50;
   }
