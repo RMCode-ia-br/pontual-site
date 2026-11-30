@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import Image from "next/image"
+import { CamadaBlur, FotoQueAparece } from "@/components/foto-que-aparece"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import fotos from "@/lib/fotos-blur.json"
@@ -141,12 +141,11 @@ export function Gallery() {
           {visible.map((project) => (
             <li key={project.slug} className="animate-in fade-in zoom-in-95 duration-500">
               <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1">
-                <Image
+                <CamadaBlur src={fotos.blur[project.slug as keyof typeof fotos.blur]} />
+                <FotoQueAparece
                   src={`/images/servicos/${project.slug}.webp`}
                   alt={project.alt}
                   fill
-                  placeholder="blur"
-                  blurDataURL={fotos.blur[project.slug as keyof typeof fotos.blur]}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   style={{ objectPosition: project.position }}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

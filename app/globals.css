@@ -199,3 +199,39 @@
     transition: none;
   }
 }
+
+/*
+ * Fotos que entram suavemente (só opacity), do blur para a nítida.
+ * Galeria: escondida só com JS até carregar (transição). Hero: animação CSS pura, começa na hora
+ * (a foto principal nunca espera JavaScript, para não atrasar o LCP).
+ */
+.foto-fade {
+  transition-property: opacity, transform;
+  transition-duration: 400ms, 700ms;
+  transition-timing-function: ease-out;
+}
+.js .foto-fade:not([data-carregada]) {
+  opacity: 0;
+}
+@keyframes foto-entra {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hero-foto {
+  animation: foto-entra 450ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto-fade {
+    transition: none;
+  }
+  .js .foto-fade:not([data-carregada]) {
+    opacity: 1;
+  }
+  .hero-foto {
+    animation: none;
+  }
+}
