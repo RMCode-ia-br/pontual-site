@@ -72,14 +72,41 @@ const FILTERS: { value: "todos" | Category; label: string }[] = [
 ]
 
 export function Gallery() {
+  // `ativo` é o botão marcado (muda na hora); `filter` é o que a lista mostra (muda depois da saída suave).
+  const [ativo, setAtivo] = useState<"todos" | Category>("todos")
   const [filter, setFilter] = useState<"todos" | Category>("todos")
+  const [saindo, setSaindo] = useState(false)
+  const timerRef = useRef<number | undefined>(undefined)
   const visible = PROJECTS.filter((p) => filter === "todos" || p.category === filter)
 
   // Indicador que desliza entre os filtros (posição por transform; a largura acompanha o botão).
   const grupoRef = useRef<HTMLDivElement>(null)
   const botoesRef = useRef<(HTMLButtonElement | null)[]>([])
   const [indicador, setIndicador] = useState<{ x: number; w: number } | null>(null)
-  const indiceAtivo = FILTERS.findIndex((f) => f.value === filter)
+  const indiceAtivo = FILTERS.findIndex((f) => f.value === ativo)
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  // Toda troca de filtro: os cartões atuais somem com um fade rápido e TODOS os novos entram animados
+  // (a lista é remontada por `key={filter}`, então os cartões que continuam também animam).
+  const escolher = (valor: "todos" | Category) => {
+    if (valor === ativo) return
+    setAtivo(valor)
+    window.clearTimeout(timerRef.current)
+    if (valor === filter) {
+      setSaindo(false)
+      return
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFilter(valor)
+      return
+    }
+    setSaindo(true)
+    timerRef.current = window.setTimeout(() => {
+      setFilter(valor)
+      setSaindo(false)
+    }, 160)
+  }
 
   useEffect(() => {
     const medir = () => {
@@ -122,11 +149,11 @@ export function Gallery() {
                   botoesRef.current[i] = el
                 }}
                 type="button"
-                onClick={() => setFilter(f.value)}
-                aria-pressed={filter === f.value}
+                onClick={() => escolher(f.value)}
+                aria-pressed={ativo === f.value}
                 className={cn(
                   "relative z-10 rounded-md px-4 py-2 text-sm font-medium transition-colors",
-                  filter === f.value
+                  ativo === f.value
                     ? cn("text-foreground", !indicador && "bg-background shadow-sm")
                     : "text-muted-foreground hover:text-foreground",
                 )}
@@ -137,9 +164,19 @@ export function Gallery() {
           </div>
         </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
-            <li key={project.slug} className="animate-in fade-in zoom-in-95 duration-500">
+        <ul
+          key={filter}
+          className={cn(
+            "grid gap-4 transition-opacity duration-150 ease-out sm:grid-cols-2 lg:grid-cols-3 motion-reduce:transition-none",
+            saindo && "opacity-0",
+          )}
+        >
+          {visible.map((project, i) => (
+            <li
+              key={project.slug}
+              style={{ animationDelay: `${i * 60}ms` }}
+              className="animate-in fade-in zoom-in-95 fill-mode-backwards duration-500 motion-reduce:animate-none"
+            >
               <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1">
                 <CamadaBlur src={fotos.blur[project.slug as keyof typeof fotos.blur]} />
                 <FotoQueAparece

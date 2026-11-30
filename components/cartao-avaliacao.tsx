@@ -25,7 +25,7 @@ export function CartaoAvaliacao({ avaliacao }: { avaliacao: Avaliacao }) {
   }, [aberto, avaliacao.texto])
 
   return (
-    <figure className="flex h-full flex-col gap-4 rounded-xl border border-background/10 bg-background/5 p-6">
+    <figure className="flex h-full flex-col gap-4 rounded-xl border border-background/10 bg-background/5 p-6 transition-transform duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1">
       <Estrelas nota={avaliacao.nota} />
       {avaliacao.texto ? (
         <div className="flex flex-1 flex-col gap-2">

@@ -6,14 +6,21 @@ import { cn } from "@/lib/utils"
 
 // Foto que aparece com fade (opacity) quando termina de carregar; o blur fica numa camada atrás.
 // O estado escondido só vale com JavaScript (classe "js"), então sem JS a foto aparece normalmente.
+// Fotos que já carregaram uma vez não refazem o fade quando a lista é remontada (troca de filtro).
+const jaCarregadas = new Set<string>()
+
 export function FotoQueAparece({ className, onLoad, ...props }: ImageProps) {
   const ref = useRef<HTMLImageElement>(null)
-  const [carregada, setCarregada] = useState(false)
+  const chave = String(props.src)
+  const [carregada, setCarregada] = useState(() => jaCarregadas.has(chave))
 
   useEffect(() => {
     const img = ref.current
-    if (img && img.complete && img.naturalWidth > 0) setCarregada(true)
-  }, [])
+    if (img && img.complete && img.naturalWidth > 0) {
+      jaCarregadas.add(chave)
+      setCarregada(true)
+    }
+  }, [chave])
 
   return (
     <Image
@@ -21,6 +28,7 @@ export function FotoQueAparece({ className, onLoad, ...props }: ImageProps) {
       {...props}
       data-carregada={carregada ? "" : undefined}
       onLoad={(e) => {
+        jaCarregadas.add(chave)
         setCarregada(true)
         onLoad?.(e)
       }}
