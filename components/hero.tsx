@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
-import { whatsappLink } from "@/lib/site"
+import { WHATSAPP_LINK } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import heroBlur from "@/lib/hero-blur.json"
 
@@ -26,7 +26,7 @@ export function Hero() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
-              href={whatsappLink()}
+              href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}

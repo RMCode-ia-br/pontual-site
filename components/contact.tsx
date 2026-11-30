@@ -1,7 +1,7 @@
 import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { buttonVariants } from "@/components/ui/button"
-import { ADDRESS, MAP_EMBED_URL, MAP_LINK, PHONE_DISPLAY, PHONE_LINK, whatsappLink } from "@/lib/site"
+import { ADDRESS, MAP_EMBED_URL, MAP_LINK, PHONE_DISPLAY, PHONE_LINK, WHATSAPP_LINK } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { HORARIOS, textoDoGrupo } from "@/lib/horarios"
 import { StatusAtendimentoSelo } from "@/components/status-atendimento"
@@ -78,7 +78,7 @@ export function Contact() {
             </div>
 
             <a
-              href={whatsappLink()}
+              href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
               className={cn(buttonVariants(), "h-12 gap-2 text-base")}

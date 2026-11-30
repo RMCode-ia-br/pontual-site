@@ -1,6 +1,6 @@
 import { AppWindow, Bath, DoorOpen, Frame, PanelsTopLeft, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
-import { whatsappLink } from "@/lib/site"
+import { whatsappLinkComMensagem } from "@/lib/site"
 
 const SERVICES = [
   {
@@ -66,7 +66,7 @@ export function Services() {
           <li>
             <Reveal delay={SERVICES.length * 80} className="h-full">
               <a
-                href={whatsappLink("Olá! Gostaria de saber mais sobre os serviços da Pontual.")}
+                href={whatsappLinkComMensagem("Olá! Gostaria de saber mais sobre os serviços da Pontual.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex h-full min-h-48 flex-col justify-between rounded-xl bg-primary p-6 text-primary-foreground transition-transform duration-300 hover:-translate-y-1"

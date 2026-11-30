@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { Menu, MessageCircle, X } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { buttonVariants } from "@/components/ui/button"
-import { NAV_LINKS, whatsappLink } from "@/lib/site"
+import { NAV_LINKS, WHATSAPP_LINK } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export function SiteHeader() {
@@ -47,7 +47,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <a
-            href={whatsappLink()}
+            href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className={cn(buttonVariants(), "hidden h-10 gap-2 px-4 sm:inline-flex")}
@@ -84,7 +84,7 @@ export function SiteHeader() {
             ))}
             <li className="pt-2 pb-1">
               <a
-                href={whatsappLink()}
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(buttonVariants(), "h-11 w-full gap-2")}
