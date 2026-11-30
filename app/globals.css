@@ -153,3 +153,39 @@
     transform: none;
   }
 }
+
+/*
+ * Sublinhado animado dos links do menu: uma linha cresce da esquerda para a direita (transform: scaleX),
+ * na cor atual do texto. Também fica visível no link da seção atual (aria-current="location").
+ */
+.link-sublinhado {
+  position: relative;
+  display: inline-block;
+}
+.link-sublinhado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease-out;
+}
+@media (hover: hover) {
+  .link-sublinhado:hover::after {
+    transform: scaleX(1);
+  }
+}
+.link-sublinhado:focus-visible::after,
+.link-sublinhado[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-sublinhado::after {
+    transition: none;
+  }
+}
