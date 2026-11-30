@@ -1,5 +1,4 @@
 import Image from "next/image"
-import { CamadaBlur } from "@/components/foto-que-aparece"
 import { ArrowRight, MessageCircle } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { WHATSAPP_LINK } from "@/lib/site"
@@ -45,14 +44,15 @@ export function Hero() {
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-1000 lg:col-span-6">
           <div className="relative">
             <div className="relative aspect-[1223/621] overflow-hidden rounded-xl border border-border bg-muted shadow-2xl shadow-primary/10">
-              <CamadaBlur src={heroBlur.blurDataURL} />
               <Image
                 src="/images/hero-principal-wide.webp"
                 alt="Parede de vidro com cascata de água, com vista para a paisagem"
                 fill
                 priority
+                placeholder="blur"
+                blurDataURL={heroBlur.blurDataURL}
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="hero-foto object-cover"
+                className="object-cover"
               />
             </div>
             <div className="absolute -bottom-6 left-4 flex items-center gap-4 rounded-lg border border-border bg-background/95 px-5 py-4 shadow-lg backdrop-blur sm:left-6">
