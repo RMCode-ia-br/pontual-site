@@ -10,7 +10,7 @@ const ITEMS = [
 
 export function TrustStats() {
   return (
-    <section id="sobre" className="scroll-mt-20 bg-foreground py-20 text-background md:py-24">
+    <section id="sobre" className="scroll-mt-[65px] md:scroll-mt-[81px] bg-foreground py-20 text-background md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12 max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground/60">03 — Sobre Nós</p>

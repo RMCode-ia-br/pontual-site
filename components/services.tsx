@@ -32,7 +32,7 @@ const SERVICES = [
 
 export function Services() {
   return (
-    <section id="servicos" className="scroll-mt-20 border-t border-border bg-secondary/50 py-20 md:py-28">
+    <section id="servicos" className="scroll-mt-[65px] md:scroll-mt-[81px] border-t border-border bg-secondary/50 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>

@@ -9,7 +9,7 @@ import { RelogioMacae } from "@/components/relogio-macae"
 
 export function Contact() {
   return (
-    <section id="contato" className="scroll-mt-20 py-20 md:py-28">
+    <section id="contato" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">04 — Contato</p>

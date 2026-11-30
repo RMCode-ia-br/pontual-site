@@ -76,7 +76,7 @@ export function Gallery() {
   const visible = PROJECTS.filter((p) => filter === "todos" || p.category === filter)
 
   return (
-    <section id="portfolio" className="scroll-mt-20 py-20 md:py-28">
+    <section id="portfolio" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

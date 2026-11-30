@@ -44,6 +44,14 @@ export function SiteHeader() {
         scrolled || open ? "border-border bg-background/85 backdrop-blur-md" : "border-transparent bg-background",
       )}
     >
+      {/* Sombra suave que aparece ao rolar (só opacity). */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 shadow-[0_10px_24px_-14px_rgb(0_0_0/0.35)] transition-opacity duration-300 motion-reduce:transition-none",
+          scrolled || open ? "opacity-100" : "opacity-0",
+        )}
+      />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
         <a href="#inicio" aria-label="Pontual - página inicial">
           <Logo />
