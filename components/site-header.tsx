@@ -10,12 +10,31 @@ import { cn } from "@/lib/utils"
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [ativo, setAtivo] = useState<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Seção atual: a que cruza uma faixa fina no meio da tela (sem biblioteca; só observa, não mexe na rolagem).
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.slice(1))
+    const noMeio = new Map<string, boolean>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => noMeio.set(e.target.id, e.isIntersecting))
+        setAtivo(ids.find((id) => noMeio.get(id)) ?? null)
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -36,7 +55,8 @@ export function SiteHeader() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="link-sublinhado text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  aria-current={ativo === link.href.slice(1) ? "location" : undefined}
+                  className="link-sublinhado text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:text-foreground"
                 >
                   {link.label}
                 </a>
@@ -76,7 +96,8 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-foreground"
+                  aria-current={ativo === link.href.slice(1) ? "location" : undefined}
+                  className="block py-3 text-base font-medium text-foreground aria-[current=location]:text-primary"
                 >
                   {link.label}
                 </a>
