@@ -1,14 +1,15 @@
-import { Clock, MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
+import { MapPin, MessageCircle, Navigation, Phone } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { buttonVariants } from "@/components/ui/button"
 import { ADDRESS, MAP_EMBED_URL, MAP_LINK, PHONE_DISPLAY, PHONE_LINK, WHATSAPP_LINK } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { HORARIOS, textoDoGrupo } from "@/lib/horarios"
 import { StatusAtendimentoSelo } from "@/components/status-atendimento"
+import { RelogioMacae } from "@/components/relogio-macae"
 
 export function Contact() {
   return (
-    <section id="contato" className="scroll-mt-20 py-20 md:py-28">
+    <section id="contato" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">04 — Contato</p>
@@ -26,7 +27,7 @@ export function Contact() {
                 </span>
                 <div>
                   <h3 className="font-semibold text-card-foreground">Endereço</h3>
-                  <address className="mt-1 not-italic leading-relaxed text-muted-foreground">{ADDRESS}</address>
+                  <address className="mt-1 text-pretty not-italic leading-relaxed text-muted-foreground">{ADDRESS}</address>
                   <a
                     href={MAP_LINK}
                     target="_blank"
@@ -61,7 +62,7 @@ export function Contact() {
               <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                 <div className="flex items-center gap-4">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <Clock className="size-5" aria-hidden="true" />
+                    <RelogioMacae className="size-5" />
                   </span>
                   <h3 className="font-semibold text-card-foreground">Horário de atendimento</h3>
                 </div>
@@ -81,7 +82,7 @@ export function Contact() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants(), "h-12 gap-2 text-base")}
+              className={cn(buttonVariants(), "btn-flutuante h-12 gap-2 text-base")}
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               Solicitar Orçamento pelo WhatsApp

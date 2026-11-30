@@ -29,7 +29,7 @@ export function Hero() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}
+              className={cn(buttonVariants(), "btn-flutuante h-12 gap-2 px-6 text-base")}
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               Fale no WhatsApp
@@ -61,7 +61,12 @@ export function Hero() {
               </div>
               <div className="h-10 w-px bg-border" aria-hidden="true" />
               <div>
-                <p className="font-mono text-2xl font-semibold text-primary">100%</p>
+                <p className="font-mono text-2xl font-semibold text-primary">
+                  <span className="sr-only">100%</span>
+                  <span aria-hidden="true">
+                    <span className="contagem" />%
+                  </span>
+                </p>
                 <p className="text-xs text-muted-foreground">Sob medida</p>
               </div>
             </div>

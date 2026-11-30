@@ -10,12 +10,31 @@ import { cn } from "@/lib/utils"
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [ativo, setAtivo] = useState<string | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  // Seção atual: a que cruza uma faixa fina no meio da tela (sem biblioteca; só observa, não mexe na rolagem).
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.slice(1))
+    const noMeio = new Map<string, boolean>()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => noMeio.set(e.target.id, e.isIntersecting))
+        setAtivo(ids.find((id) => noMeio.get(id)) ?? null)
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -25,6 +44,14 @@ export function SiteHeader() {
         scrolled || open ? "border-border bg-background/85 backdrop-blur-md" : "border-transparent bg-background",
       )}
     >
+      {/* Sombra suave que aparece ao rolar (só opacity). */}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 -z-10 shadow-[0_10px_24px_-14px_rgb(0_0_0/0.35)] transition-opacity duration-300 motion-reduce:transition-none",
+          scrolled || open ? "opacity-100" : "opacity-0",
+        )}
+      />
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:h-20 md:px-6">
         <a href="#inicio" aria-label="Pontual - página inicial">
           <Logo />
@@ -36,7 +63,8 @@ export function SiteHeader() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  aria-current={ativo === link.href.slice(1) ? "location" : undefined}
+                  className="link-sublinhado text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=location]:text-foreground"
                 >
                   {link.label}
                 </a>
@@ -50,7 +78,7 @@ export function SiteHeader() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), "hidden h-10 gap-2 px-4 sm:inline-flex")}
+            className={cn(buttonVariants(), "btn-flutuante hidden h-10 gap-2 px-4 sm:inline-flex")}
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             Solicitar Orçamento
@@ -76,7 +104,8 @@ export function SiteHeader() {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-foreground"
+                  aria-current={ativo === link.href.slice(1) ? "location" : undefined}
+                  className="block py-3 text-base font-medium text-foreground aria-[current=location]:text-primary"
                 >
                   {link.label}
                 </a>
@@ -87,7 +116,7 @@ export function SiteHeader() {
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants(), "h-11 w-full gap-2")}
+                className={cn(buttonVariants(), "btn-flutuante h-11 w-full gap-2")}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Solicitar Orçamento

@@ -61,3 +61,20 @@ export function statusAtendimento(agora: Date, horarios: GrupoHorario[] = HORARI
   if (atual) return { estado: "aberto", texto: `Aberto até as ${atual.fecha}` }
   return { estado: "fechado-agora", texto: "Fechado no momento" }
 }
+
+// ---- Relógio do ícone "Horário de atendimento" ----
+
+// Ângulos dos ponteiros (graus, a partir das 12h, sentido horário) na hora de Macaé.
+export function angulosRelogio(agora: Date): { hora: number; minuto: number } {
+  const { minutos } = relogioDeMacae(agora)
+  const h = Math.floor(minutos / 60)
+  const m = minutos % 60
+  return { hora: (h % 12) * 30 + m * 0.5, minuto: m * 6 }
+}
+
+// Menor giro (-180 a 180) do ângulo anterior até o alvo, somado ao anterior. O ângulo pode passar de 360,
+// então a virada (59 -> 00 minutos, 11 -> 12 horas) nunca dá a volta inteira para trás.
+export function proximoAngulo(anterior: number, alvo: number): { angulo: number; delta: number } {
+  const delta = ((((alvo - anterior) % 360) + 360 + 180) % 360) - 180
+  return { angulo: anterior + delta, delta }
+}

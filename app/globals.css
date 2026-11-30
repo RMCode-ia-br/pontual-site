@@ -84,10 +84,172 @@
 }
 
 @layer base {
+  /* Foco do teclado: anel azul fino e arredondado em todo link/botão (só com teclado, nunca no clique). */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 0.375rem;
+  }
+  /* Seção escura: o anel usa a cor de fundo clara, para ter contraste. */
+  #sobre :where(a, button):focus-visible {
+    outline-color: var(--background);
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * Botão que "flutua" ao passar o mouse ou receber foco do teclado.
+ * Mesmo movimento do card "Tem um projeto especial" (translateY(-0.25rem), 300 ms), com uma sombra
+ * que cresce só por opacity (pseudo-elemento), para animar apenas transform e opacity.
+ * O hover só vale em dispositivos com mouse, para não "grudar" no celular depois do toque.
+ */
+.btn-flutuante {
+  position: relative;
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+.btn-flutuante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 12px 22px -10px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+@media (hover: hover) {
+  .btn-flutuante:hover {
+    transform: translateY(-0.25rem);
+  }
+  .btn-flutuante:hover::after {
+    opacity: 1;
+  }
+}
+.btn-flutuante:focus-visible {
+  transform: translateY(-0.25rem);
+}
+.btn-flutuante:focus-visible::after {
+  opacity: 1;
+}
+.btn-flutuante:active {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-flutuante,
+  .btn-flutuante::after {
+    transition: none;
+  }
+}
+
+/*
+ * Revelação das seções ao rolar: o estado "escondido" só existe quando há JavaScript (classe "js" no <html>,
+ * posta por um script antes da primeira pintura). Sem JavaScript, ou com movimento reduzido, tudo fica visível.
+ */
+.js .reveal-oculto {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal-oculto {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Sublinhado animado dos links do menu: uma linha cresce da esquerda para a direita (transform: scaleX),
+ * na cor atual do texto. Também fica visível no link da seção atual (aria-current="location").
+ */
+.link-sublinhado {
+  position: relative;
+  display: inline-block;
+}
+.link-sublinhado::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms ease-out;
+}
+@media (hover: hover) {
+  .link-sublinhado:hover::after {
+    transform: scaleX(1);
+  }
+}
+.link-sublinhado:focus-visible::after,
+.link-sublinhado[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-sublinhado::after {
+    transition: none;
+  }
+}
+
+/*
+ * Fotos que entram suavemente (só opacity), do blur para a nítida.
+ * Só na galeria (abaixo da dobra). A foto do topo NÃO usa fade: ele atrasava o LCP em ~1 s.
+ */
+.foto-fade {
+  transition-property: opacity, transform;
+  transition-duration: 400ms, 700ms;
+  transition-timing-function: ease-out;
+}
+.js .foto-fade:not([data-carregada]) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .foto-fade {
+    transition: none;
+  }
+  .js .foto-fade:not([data-carregada]) {
+    opacity: 1;
+  }
+}
+
+/*
+ * Contagem de 0 a 100 no cartão da foto do topo, em CSS puro (propriedade registrada + counter), sem JavaScript
+ * e sem piscar: o valor final (100) é o padrão. A largura de 3 dígitos fica reservada, então nada se mexe.
+ * Exceção consciente à regra "só transform e opacity": anima uma propriedade personalizada de um texto minúsculo, uma vez.
+ */
+@property --contagem {
+  syntax: "<integer>";
+  initial-value: 100;
+  inherits: false;
+}
+.contagem {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  counter-reset: contagem var(--contagem);
+}
+.contagem::before {
+  content: counter(contagem);
+}
+@keyframes contar {
+  from {
+    --contagem: 0;
+  }
+  to {
+    --contagem: 100;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contagem {
+    animation: contar 900ms ease-out 200ms both;
   }
 }

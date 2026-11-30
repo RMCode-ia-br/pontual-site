@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
-import Image from "next/image"
+import { useEffect, useRef, useState, type ReactNode } from "react"
+import { CamadaBlur, FotoQueAparece } from "@/components/foto-que-aparece"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
 import fotos from "@/lib/fotos-blur.json"
@@ -72,30 +72,89 @@ const FILTERS: { value: "todos" | Category; label: string }[] = [
 ]
 
 export function Gallery() {
+  // `ativo` é o botão marcado (muda na hora); `filter` é o que a lista mostra (muda depois da saída suave).
+  const [ativo, setAtivo] = useState<"todos" | Category>("todos")
   const [filter, setFilter] = useState<"todos" | Category>("todos")
+  const [saindo, setSaindo] = useState(false)
+  const timerRef = useRef<number | undefined>(undefined)
   const visible = PROJECTS.filter((p) => filter === "todos" || p.category === filter)
 
+  // Indicador que desliza entre os filtros (posição por transform; a largura acompanha o botão).
+  const grupoRef = useRef<HTMLDivElement>(null)
+  const botoesRef = useRef<(HTMLButtonElement | null)[]>([])
+  const [indicador, setIndicador] = useState<{ x: number; w: number } | null>(null)
+  const indiceAtivo = FILTERS.findIndex((f) => f.value === ativo)
+
+  useEffect(() => () => window.clearTimeout(timerRef.current), [])
+
+  // Toda troca de filtro: os cartões atuais somem com um fade rápido e TODOS os novos entram animados
+  // (a lista é remontada por `key={filter}`, então os cartões que continuam também animam).
+  const escolher = (valor: "todos" | Category) => {
+    if (valor === ativo) return
+    setAtivo(valor)
+    window.clearTimeout(timerRef.current)
+    if (valor === filter) {
+      setSaindo(false)
+      return
+    }
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFilter(valor)
+      return
+    }
+    setSaindo(true)
+    timerRef.current = window.setTimeout(() => {
+      setFilter(valor)
+      setSaindo(false)
+    }, 160)
+  }
+
+  useEffect(() => {
+    const medir = () => {
+      const b = botoesRef.current[indiceAtivo]
+      if (b) setIndicador({ x: b.offsetLeft, w: b.offsetWidth })
+    }
+    medir()
+    const obs = new ResizeObserver(medir)
+    if (grupoRef.current) obs.observe(grupoRef.current)
+    return () => obs.disconnect()
+  }, [indiceAtivo])
+
   return (
-    <section id="portfolio" className="scroll-mt-20 py-20 md:py-28">
+    <section id="portfolio" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">02 — Portfólio</p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
               Nossos serviços em imagens
             </h2>
           </div>
-          <div role="group" aria-label="Filtrar projetos" className="inline-flex w-fit rounded-lg border border-border bg-secondary p-1">
-            {FILTERS.map((f) => (
+          <div
+            ref={grupoRef}
+            role="group"
+            aria-label="Filtrar projetos"
+            className="relative inline-flex w-fit rounded-lg border border-border bg-secondary p-1"
+          >
+            {indicador && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-0 rounded-md bg-background shadow-sm transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+                style={{ width: indicador.w, transform: `translateX(${indicador.x}px)` }}
+              />
+            )}
+            {FILTERS.map((f, i) => (
               <button
                 key={f.value}
+                ref={(el) => {
+                  botoesRef.current[i] = el
+                }}
                 type="button"
-                onClick={() => setFilter(f.value)}
-                aria-pressed={filter === f.value}
+                onClick={() => escolher(f.value)}
+                aria-pressed={ativo === f.value}
                 className={cn(
-                  "rounded-md px-4 py-2 text-sm font-medium transition-colors",
-                  filter === f.value
-                    ? "bg-background text-foreground shadow-sm"
+                  "relative z-10 rounded-md px-4 py-2 text-sm font-medium transition-colors",
+                  ativo === f.value
+                    ? cn("text-foreground", !indicador && "bg-background shadow-sm")
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -105,16 +164,25 @@ export function Gallery() {
           </div>
         </Reveal>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map((project) => (
-            <li key={project.slug} className="animate-in fade-in zoom-in-95 duration-500">
-              <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted">
-                <Image
+        <ul
+          key={filter}
+          className={cn(
+            "grid gap-4 transition-opacity duration-150 ease-out sm:grid-cols-2 lg:grid-cols-3 motion-reduce:transition-none",
+            saindo && "opacity-0",
+          )}
+        >
+          {visible.map((project, i) => (
+            <li
+              key={project.slug}
+              style={{ animationDelay: `${i * 60}ms` }}
+              className="animate-in fade-in zoom-in-95 fill-mode-backwards duration-500 motion-reduce:animate-none"
+            >
+              <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1">
+                <CamadaBlur src={fotos.blur[project.slug as keyof typeof fotos.blur]} />
+                <FotoQueAparece
                   src={`/images/servicos/${project.slug}.webp`}
                   alt={project.alt}
                   fill
-                  placeholder="blur"
-                  blurDataURL={fotos.blur[project.slug as keyof typeof fotos.blur]}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                   style={{ objectPosition: project.position }}
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -123,7 +191,7 @@ export function Gallery() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
                   <span className="flex min-w-0 flex-col">
                     <span className="text-base font-semibold text-white">{project.title}</span>
                     {project.detalhe && <span className="mt-0.5 text-xs text-white/80">{project.detalhe}</span>}

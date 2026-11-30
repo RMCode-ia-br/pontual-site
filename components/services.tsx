@@ -32,7 +32,7 @@ const SERVICES = [
 
 export function Services() {
   return (
-    <section id="servicos" className="scroll-mt-20 border-t border-border bg-secondary/50 py-20 md:py-28">
+    <section id="servicos" className="scroll-mt-[65px] md:scroll-mt-[81px] border-t border-border bg-secondary/50 py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
@@ -58,7 +58,7 @@ export function Services() {
                     <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
                   </div>
                   <h3 className="text-lg font-semibold tracking-tight text-card-foreground">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                  <p className="mt-2 flex-1 text-pretty text-sm leading-relaxed text-muted-foreground">{service.description}</p>
                 </article>
               </Reveal>
             </li>
@@ -77,7 +77,7 @@ export function Services() {
                 />
                 <div>
                   <h3 className="text-lg font-semibold tracking-tight">Tem um projeto especial?</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/80">
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-primary-foreground/80">
                     Fale com nossa equipe e receba um orçamento personalizado.
                   </p>
                 </div>
