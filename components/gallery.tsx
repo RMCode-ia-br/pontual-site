@@ -95,7 +95,7 @@ export function Gallery() {
   return (
     <section id="portfolio" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <Reveal className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <Reveal className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">02 — Portfólio</p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight text-foreground md:text-4xl">

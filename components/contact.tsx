@@ -27,7 +27,7 @@ export function Contact() {
                 </span>
                 <div>
                   <h3 className="font-semibold text-card-foreground">Endereço</h3>
-                  <address className="mt-1 not-italic leading-relaxed text-muted-foreground">{ADDRESS}</address>
+                  <address className="mt-1 text-pretty not-italic leading-relaxed text-muted-foreground">{ADDRESS}</address>
                   <a
                     href={MAP_LINK}
                     target="_blank"

@@ -12,7 +12,7 @@ export function TrustStats() {
   return (
     <section
       id="sobre"
-      className="relative -mt-8 scroll-mt-[65px] rounded-t-[2rem] rounded-b-[2rem] bg-foreground py-20 text-background md:-mt-12 md:scroll-mt-[81px] md:rounded-t-[3rem] md:rounded-b-[3rem] md:py-24"
+      className="relative -mt-8 scroll-mt-[65px] rounded-t-[2rem] rounded-b-[2rem] bg-foreground py-20 text-background md:-mt-12 md:scroll-mt-[81px] md:rounded-t-[3rem] md:rounded-b-[3rem] md:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal className="mb-12 max-w-2xl">
@@ -20,7 +20,7 @@ export function TrustStats() {
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
             Compromisso com prazo, qualidade e acabamento
           </h2>
-          <p className="mt-4 text-pretty leading-relaxed text-background/70">
+          <p className="mt-4 max-w-[65ch] text-pretty leading-relaxed text-background/70">
             A Pontual nasceu para entregar exatamente o que o nome promete: obras no prazo, com materiais de primeira
             linha e instalação feita por profissionais especializados.
           </p>
@@ -32,7 +32,7 @@ export function TrustStats() {
               <div className="flex h-full flex-col gap-4 bg-foreground p-6">
                 <item.icon className="size-6 text-[oklch(0.72_0.12_245)]" aria-hidden="true" />
                 <h3 className="text-base font-semibold leading-snug">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-background/60">{item.text}</p>
+                <p className="text-pretty text-sm leading-relaxed text-background/60">{item.text}</p>
               </div>
             </Reveal>
           ))}

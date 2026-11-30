@@ -58,7 +58,7 @@ export function Services() {
                     <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
                   </div>
                   <h3 className="text-lg font-semibold tracking-tight text-card-foreground">{service.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                  <p className="mt-2 flex-1 text-pretty text-sm leading-relaxed text-muted-foreground">{service.description}</p>
                 </article>
               </Reveal>
             </li>
@@ -77,7 +77,7 @@ export function Services() {
                 />
                 <div>
                   <h3 className="text-lg font-semibold tracking-tight">Tem um projeto especial?</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-primary-foreground/80">
+                  <p className="mt-2 text-pretty text-sm leading-relaxed text-primary-foreground/80">
                     Fale com nossa equipe e receba um orçamento personalizado.
                   </p>
                 </div>
