@@ -1,11 +1,16 @@
-export const WHATSAPP_NUMBER = "5522999583288"
+export const WHATSAPP_NUMBER = "5522997153916"
 
-export const PHONE_DISPLAY = "(22) 99958-3288"
+export const PHONE_DISPLAY = "+55 22 99715-3916"
 
-export const PHONE_LINK = "tel:+5522999583288"
+export const PHONE_LINK = "tel:+5522997153916"
 
-export const whatsappLink = (message = "Olá! Gostaria de solicitar um orçamento com a Pontual.") =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+// Link único do WhatsApp (mensagem padrão), usado por todos os botões. Não decodificar nem reordenar.
+export const WHATSAPP_LINK =
+  "https://api.whatsapp.com/send/?phone=5522997153916&text=Ol%C3%A1%21+Gostaria+de+solicitar+um+or%C3%A7amento+com+a+Pontual.&type=phone_number&app_absent=0"
+
+// Só para botões com mensagem própria: mesmo formato de endereço, mesmo número, outra mensagem.
+export const whatsappLinkComMensagem = (message: string) =>
+  `https://api.whatsapp.com/send/?${new URLSearchParams({ phone: WHATSAPP_NUMBER, text: message, type: "phone_number", app_absent: "0" })}`
 
 export const INSTAGRAM_URL = "https://instagram.com/pontualmacae"
 

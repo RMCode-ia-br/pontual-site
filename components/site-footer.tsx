@@ -1,6 +1,6 @@
 import { Camera, MessageCircle } from "lucide-react"
 import { Logo } from "@/components/logo"
-import { INSTAGRAM_URL, NAV_LINKS, whatsappLink } from "@/lib/site"
+import { INSTAGRAM_URL, NAV_LINKS, WHATSAPP_LINK } from "@/lib/site"
 
 export function SiteFooter() {
   const year = new Date().getFullYear()
@@ -44,7 +44,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={whatsappLink()}
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-foreground hover:text-primary"
