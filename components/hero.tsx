@@ -61,7 +61,12 @@ export function Hero() {
               </div>
               <div className="h-10 w-px bg-border" aria-hidden="true" />
               <div>
-                <p className="font-mono text-2xl font-semibold text-primary">100%</p>
+                <p className="font-mono text-2xl font-semibold text-primary">
+                  <span className="sr-only">100%</span>
+                  <span aria-hidden="true">
+                    <span className="contagem" />%
+                  </span>
+                </p>
                 <p className="text-xs text-muted-foreground">Sob medida</p>
               </div>
             </div>

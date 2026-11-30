@@ -235,3 +235,36 @@
     animation: none;
   }
 }
+
+/*
+ * Contagem de 0 a 100 no cartão da foto do topo, em CSS puro (propriedade registrada + counter), sem JavaScript
+ * e sem piscar: o valor final (100) é o padrão. A largura de 3 dígitos fica reservada, então nada se mexe.
+ * Exceção consciente à regra "só transform e opacity": anima uma propriedade personalizada de um texto minúsculo, uma vez.
+ */
+@property --contagem {
+  syntax: "<integer>";
+  initial-value: 100;
+  inherits: false;
+}
+.contagem {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  counter-reset: contagem var(--contagem);
+}
+.contagem::before {
+  content: counter(contagem);
+}
+@keyframes contar {
+  from {
+    --contagem: 0;
+  }
+  to {
+    --contagem: 100;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contagem {
+    animation: contar 900ms ease-out 200ms both;
+  }
+}
