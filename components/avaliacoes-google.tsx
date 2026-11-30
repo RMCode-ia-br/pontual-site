@@ -38,7 +38,7 @@ export function AvaliacoesGoogle({ dados = AVALIACOES_GOOGLE }: { dados?: DadosA
             href={linkPerfil}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex h-11 items-center justify-center rounded-lg border border-background/30 px-5 text-sm font-medium transition-colors hover:bg-background/10 ${FOCO}`}
+            className={`btn-flutuante inline-flex h-11 items-center justify-center rounded-lg border border-background/30 px-5 text-sm font-medium transition-colors hover:bg-background/10 ${FOCO}`}
           >
             Ver todas no Google
           </a>
@@ -47,7 +47,7 @@ export function AvaliacoesGoogle({ dados = AVALIACOES_GOOGLE }: { dados?: DadosA
               href={linkAvaliar}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 ${FOCO}`}
+              className={`btn-flutuante inline-flex h-11 items-center justify-center rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 ${FOCO}`}
             >
               Avaliar a Pontual
             </a>

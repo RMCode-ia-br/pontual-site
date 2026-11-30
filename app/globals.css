@@ -91,3 +91,50 @@
     @apply bg-background text-foreground;
   }
 }
+
+/*
+ * Botão que "flutua" ao passar o mouse ou receber foco do teclado.
+ * Mesmo movimento do card "Tem um projeto especial" (translateY(-0.25rem), 300 ms), com uma sombra
+ * que cresce só por opacity (pseudo-elemento), para animar apenas transform e opacity.
+ * O hover só vale em dispositivos com mouse, para não "grudar" no celular depois do toque.
+ */
+.btn-flutuante {
+  position: relative;
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+.btn-flutuante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 12px 22px -10px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease-out;
+}
+@media (hover: hover) {
+  .btn-flutuante:hover {
+    transform: translateY(-0.25rem);
+  }
+  .btn-flutuante:hover::after {
+    opacity: 1;
+  }
+}
+.btn-flutuante:focus-visible {
+  transform: translateY(-0.25rem);
+}
+.btn-flutuante:focus-visible::after {
+  opacity: 1;
+}
+.btn-flutuante:active {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-flutuante,
+  .btn-flutuante::after {
+    transition: none;
+  }
+}

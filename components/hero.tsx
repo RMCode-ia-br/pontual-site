@@ -29,7 +29,7 @@ export function Hero() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants(), "h-12 gap-2 px-6 text-base")}
+              className={cn(buttonVariants(), "btn-flutuante h-12 gap-2 px-6 text-base")}
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               Fale no WhatsApp

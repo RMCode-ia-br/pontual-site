@@ -50,7 +50,7 @@ export function SiteHeader() {
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
-            className={cn(buttonVariants(), "hidden h-10 gap-2 px-4 sm:inline-flex")}
+            className={cn(buttonVariants(), "btn-flutuante hidden h-10 gap-2 px-4 sm:inline-flex")}
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             Solicitar Orçamento
@@ -87,7 +87,7 @@ export function SiteHeader() {
                 href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn(buttonVariants(), "h-11 w-full gap-2")}
+                className={cn(buttonVariants(), "btn-flutuante h-11 w-full gap-2")}
               >
                 <MessageCircle className="size-4" aria-hidden="true" />
                 Solicitar Orçamento

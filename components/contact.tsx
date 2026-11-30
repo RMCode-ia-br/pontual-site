@@ -81,7 +81,7 @@ export function Contact() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn(buttonVariants(), "h-12 gap-2 text-base")}
+              className={cn(buttonVariants(), "btn-flutuante h-12 gap-2 text-base")}
             >
               <MessageCircle className="size-5" aria-hidden="true" />
               Solicitar Orçamento pelo WhatsApp
