@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import Image from "next/image"
 import { Reveal } from "@/components/reveal"
 import { cn } from "@/lib/utils"
@@ -75,6 +75,23 @@ export function Gallery() {
   const [filter, setFilter] = useState<"todos" | Category>("todos")
   const visible = PROJECTS.filter((p) => filter === "todos" || p.category === filter)
 
+  // Indicador que desliza entre os filtros (posição por transform; a largura acompanha o botão).
+  const grupoRef = useRef<HTMLDivElement>(null)
+  const botoesRef = useRef<(HTMLButtonElement | null)[]>([])
+  const [indicador, setIndicador] = useState<{ x: number; w: number } | null>(null)
+  const indiceAtivo = FILTERS.findIndex((f) => f.value === filter)
+
+  useEffect(() => {
+    const medir = () => {
+      const b = botoesRef.current[indiceAtivo]
+      if (b) setIndicador({ x: b.offsetLeft, w: b.offsetWidth })
+    }
+    medir()
+    const obs = new ResizeObserver(medir)
+    if (grupoRef.current) obs.observe(grupoRef.current)
+    return () => obs.disconnect()
+  }, [indiceAtivo])
+
   return (
     <section id="portfolio" className="scroll-mt-[65px] md:scroll-mt-[81px] py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -85,17 +102,32 @@ export function Gallery() {
               Nossos serviços em imagens
             </h2>
           </div>
-          <div role="group" aria-label="Filtrar projetos" className="inline-flex w-fit rounded-lg border border-border bg-secondary p-1">
-            {FILTERS.map((f) => (
+          <div
+            ref={grupoRef}
+            role="group"
+            aria-label="Filtrar projetos"
+            className="relative inline-flex w-fit rounded-lg border border-border bg-secondary p-1"
+          >
+            {indicador && (
+              <span
+                aria-hidden="true"
+                className="absolute top-1 bottom-1 left-0 rounded-md bg-background shadow-sm transition-[transform,width] duration-300 ease-out motion-reduce:transition-none"
+                style={{ width: indicador.w, transform: `translateX(${indicador.x}px)` }}
+              />
+            )}
+            {FILTERS.map((f, i) => (
               <button
                 key={f.value}
+                ref={(el) => {
+                  botoesRef.current[i] = el
+                }}
                 type="button"
                 onClick={() => setFilter(f.value)}
                 aria-pressed={filter === f.value}
                 className={cn(
-                  "rounded-md px-4 py-2 text-sm font-medium transition-colors",
+                  "relative z-10 rounded-md px-4 py-2 text-sm font-medium transition-colors",
                   filter === f.value
-                    ? "bg-background text-foreground shadow-sm"
+                    ? cn("text-foreground", !indicador && "bg-background shadow-sm")
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -108,7 +140,7 @@ export function Gallery() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((project) => (
             <li key={project.slug} className="animate-in fade-in zoom-in-95 duration-500">
-              <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted">
+              <figure className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-muted transition-transform duration-300 ease-out motion-reduce:transition-none hover:-translate-y-1">
                 <Image
                   src={`/images/servicos/${project.slug}.webp`}
                   alt={project.alt}
@@ -123,7 +155,7 @@ export function Gallery() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/10 to-transparent"
                 />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 transition-transform duration-500 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none">
                   <span className="flex min-w-0 flex-col">
                     <span className="text-base font-semibold text-white">{project.title}</span>
                     {project.detalhe && <span className="mt-0.5 text-xs text-white/80">{project.detalhe}</span>}
