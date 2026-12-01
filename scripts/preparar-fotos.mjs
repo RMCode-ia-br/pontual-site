@@ -1,5 +1,6 @@
-// Uso: npm run fotos  (le assets-origem/fotos-servicos, escreve public/images/servicos)
-// Tambem grava lib/fotos-blur.json (blurDataURL de cada foto).
+// Uso: npm run fotos            (todas as fotos)
+//      npm run fotos -- slug...  (so as fotos citadas; as demais ficam como estao)
+// Le assets-origem/fotos-servicos, escreve public/images/servicos e lib/fotos-blur.json (blurDataURL).
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -12,10 +13,13 @@ const saida = path.join(raiz, "public", "images", "servicos")
 
 try {
   fs.mkdirSync(saida, { recursive: true })
-  const blur = {}
-  const meta = {}
+  const alvos = process.argv.slice(2)
+  const jsonPath = path.join(raiz, "lib", "fotos-blur.json")
+  const existente = alvos.length && fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "utf8")) : { blur: {}, meta: {} }
+  const blur = { ...existente.blur }
+  const meta = { ...existente.meta }
   let total = 0
-  for (const foto of FOTOS) {
+  for (const foto of FOTOS.filter((f) => alvos.length === 0 || alvos.includes(f.slug))) {
     const { buffer, width, height } = await processar(foto, origem, "final")
     const webp = await paraWebp(buffer, foto)
     fs.writeFileSync(path.join(saida, `${foto.slug}.webp`), webp)
