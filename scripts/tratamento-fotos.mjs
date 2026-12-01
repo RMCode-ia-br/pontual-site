@@ -9,6 +9,10 @@ export const FOTOS = [
   { slug: "fachada-vidro", arquivo: "fachada-vidro.webp", largura: 960 },
   // faixa de marca de fornecedor no topo (~162 px + sombra): recorte de 180 px
   { slug: "porta-de-correr", arquivo: "porta-de-correr.webp", recorteTopo: 180, largura: 960 },
+  // Fotos 4:5 já tratadas (1080x1350): só redimensiona e converte, sem reaplicar a correção de cor.
+  { slug: "fachada-vidro-fixo", arquivo: "fachada-vidro-fixo.jpg", largura: 960, jaTratada: true },
+  { slug: "vitrines-vidro", arquivo: "vitrines-vidro.jpg", largura: 960, jaTratada: true },
+  { slug: "portas-de-vidro", arquivo: "portas-de-vidro.jpg", largura: 960, jaTratada: true },
 ]
 
 export const PARAMS = {
@@ -66,7 +70,7 @@ export async function processar(foto, origemDir, etapa = "final") {
   let img = sharp(src)
   if (foto.baixaRes) img = sharp(await img.median(PARAMS.median).png().toBuffer())
   img = sharp(await img.resize(alvoW, alvoH, { kernel: "lanczos3" }).png().toBuffer())
-  img = classificar(img)
+  if (!foto.jaTratada) img = classificar(img)
   if (foto.baixaRes) img = img.sharpen(PARAMS.sharpen)
   let buf = await img.png().toBuffer()
   if (foto.baixaRes && etapa === "final") {

@@ -63,6 +63,27 @@ const PROJECTS: {
     alt: "Porta de correr em esquadria de alumínio e vidro, em casa moderna com deck e piscina",
     position: "25% 50%",
   },
+  {
+    slug: "fachada-vidro-fixo",
+    title: "Fachada com Vidro Fixo",
+    category: "comercial",
+    alt: "Fachada de loja com grandes painéis de vidro fixo e esquadrias escuras sob o letreiro",
+    position: "50% 50%",
+  },
+  {
+    slug: "vitrines-vidro",
+    title: "Vitrines de Vidro",
+    category: "comercial",
+    alt: "Fachada de restaurante com grandes vitrines de vidro em dois pavimentos, iluminada à noite, com pessoas na calçada",
+    position: "50% 50%",
+  },
+  {
+    slug: "portas-de-vidro",
+    title: "Portas de Vidro",
+    category: "comercial",
+    alt: "Entrada de padaria com portas de vidro com puxadores e painéis fixos, em esquadria escura",
+    position: "50% 50%",
+  },
 ]
 
 const FILTERS: { value: "todos" | Category; label: string }[] = [
